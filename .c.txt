@@ -1,0 +1,1054 @@
+import pandas as pd
+
+# i. Print Datatypes
+
+data = pd.read_csv('Data.csv')
+
+df = pd.DataFrame(data)
+
+print(df.dtypes)
+
+
+# ii. Print Accessing Column Name
+
+print(df['Name'])
+
+
+# iii. Print Head and Tail
+
+print('First Three Rows:')
+print(df.head(3))
+
+print('Last Three Rows:')
+print(df.tail(3))
+
+
+# iv. Get Information
+
+df.info()
+
+
+# v. Print Shape
+
+print("Shape:", df.shape)
+
+
+# vi. Adding and Deleting Row and Column
+
+df['Address'] = [
+    'Addr1', 'Addr2', 'Addr3', 'Addr4', 'Addr5',
+    'Addr6', 'Addr7', 'Addr8', 'Addr9', 'Addr10'
+]
+
+print("\nDataFrame after adding Address column:")
+print(df)
+
+df = df.drop('Address', axis=1)
+
+print("\nDataFrame after deleting Address column:")
+print(df)
+
+
+# vii. Filtering Rows
+
+filtered_df = df[df['Height'] == 5.5]
+
+print("\nFiltered DataFrame (Height = 5.5):")
+print(filtered_df)
+
+
+# viii. Sorting DataFrame and Aggregating Data
+
+sorted_df = df.sort_values('Height', ascending=True)
+
+print("\nSorted DataFrame:")
+print(sorted_df)
+
+average_height = df['Height'].mean()
+
+print("\nAverage Height:", average_height)
+
+
+# ix. Dropping Duplicates and Merging
+
+df.drop_duplicates(inplace=True)
+
+print("\nDataFrame after dropping duplicates:")
+print(df)
+
+df1 = pd.DataFrame({
+    'ID': [1, 2, 3, 4],
+    'Name': ['John', 'Anna', 'Peter', 'Linda'],
+    'Age': [28, 22, 35, 32]
+})
+
+df2 = pd.DataFrame({
+    'ID': [3, 4, 5, 6],
+    'City': ['New York', 'Berlin', 'Paris', 'Tokyo'],
+    'Salary': [70000, 80000, 50000, 60000]
+})
+
+inner_merge = pd.merge(df1, df2, on='ID', how='inner')
+
+print("\nInner Merge:")
+print(inner_merge)
+
+
+-------------------------------------------------
+
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# i. Frequency Table using Value Counts
+
+data = pd.read_csv('iris-21.csv')
+
+print(data.head())
+
+df = data['species'].value_counts()
+
+print(df)
+
+
+# ii. One Way Frequency Table using Crosstab
+
+data = pd.read_csv('iris-21.csv')
+
+freq_table = pd.crosstab(data['species'], columns='no_of_species')
+
+print(freq_table)
+
+
+# iii. Two Way Frequency Table
+
+data = pd.read_csv('SampleSuperstore.csv')
+
+freq_table = pd.crosstab(data['Ship Mode'], data['Segment'])
+
+print(freq_table)
+
+
+# iv. Average, Variance and Standard Deviation
+
+df = pd.read_csv('iris-21.csv')
+
+Average = df['petal_length'].mean()
+
+print("Average:", Average)
+
+Variance = df['petal_length'].var()
+
+print("Variance:", Variance)
+
+standard_deviation = df['petal_length'].std()
+
+print("Standard Deviation:", standard_deviation)
+
+------------------------------------------------------------------------------------------------
+
+
+import matplotlib.pyplot as plt
+import pandas as pd
+import numpy as np
+from scipy.cluster.hierarchy import dendrogram, linkage
+
+# i. Bar Graph
+
+plt.style.use('bmh')
+
+df = pd.read_csv('Data.csv')
+
+x = df['Age']
+y = df['Height']
+
+plt.xlabel('Age', fontsize=18)
+plt.ylabel('Height', fontsize=16)
+
+plt.bar(x, y)
+plt.show()
+
+
+# ii. Line Graph with Grid
+
+plt.style.use('bmh')
+
+df = pd.read_csv('Prices.csv')
+
+x = df['Price']
+y = df['Year']
+
+plt.xlabel('Price', fontsize=18)
+plt.ylabel('Year', fontsize=16)
+
+plt.plot(x, y)
+plt.grid()
+plt.show()
+
+
+# iii. Line Graph without Grid
+
+plt.style.use('bmh')
+
+df = pd.read_csv('Prices.csv')
+
+x = df['Price']
+y = df['Year']
+
+plt.xlabel('Price', fontsize=18)
+plt.ylabel('Year', fontsize=16)
+
+plt.plot(x, y)
+plt.grid(False)
+plt.show()
+
+
+# iv. Scatter Plot
+
+plt.style.use('bmh')
+
+df = pd.read_csv('Prices.csv')
+
+x = df['Price']
+y = df['Year']
+
+plt.xlabel('Year', fontsize=18)
+plt.ylabel('Price', fontsize=16)
+
+plt.scatter(y, x)
+plt.show()
+
+
+# v. Dendrogram
+
+np.random.seed(42)
+
+data = np.random.rand(10, 2)
+
+linked = linkage(data, method='ward')
+
+plt.figure(figsize=(7, 5))
+
+dendrogram(
+    linked,
+    orientation='top',
+    distance_sort='descending',
+    show_leaf_counts=True
+)
+
+plt.title('Dendrogram of Random Data')
+plt.xlabel('Index')
+plt.ylabel('Euclidean Distance')
+
+plt.show()
+
+
+# vi. Histogram
+
+x = np.random.normal(170, 150, 250)
+
+plt.hist(x)
+
+plt.show()
+
+
+# vii. Pie Chart
+
+plt.style.use('bmh')
+
+df = pd.read_csv('Prices.csv')
+
+x = df['Price']
+y = df['Year']
+
+plt.pie(
+    y,
+    labels=x,
+    radius=1.2,
+    autopct='%0.01f%%',
+    shadow=True
+)
+
+plt.show()
+
+
+# viii. Multiple Graph
+
+x = np.arange(0, 10, 0.01)
+
+plt.subplot(3, 1, 1)
+plt.plot(x, np.sin(x))
+
+plt.subplot(3, 1, 2)
+plt.plot(x, np.cos(x))
+
+plt.subplot(3, 1, 3)
+plt.plot(x, x)
+
+plt.show()
+
+
+
+
+------------------------------------------------------------------------------------------------
+
+import pandas as pd
+import seaborn as sns
+import numpy as np
+import matplotlib.pyplot as plt
+
+# i. Normal Distribution
+
+np.random.seed(42)
+
+data = pd.DataFrame({
+    'X': np.random.rand(50) * 10,
+    'Y': 2 * np.random.rand(50) * 10 + 5
+})
+
+sns.lmplot(x='X', y='Y', data=data, height=4)
+plt.show()
+
+
+# ii. Simple Plot
+
+data = sns.load_dataset("iris")
+
+sns.lineplot(x="sepal_length", y="sepal_width", data=data)
+
+plt.show()
+
+
+# iii. Customizing Graph
+
+data = sns.load_dataset("iris")
+
+sns.set_style("dark")
+
+sns.lineplot(x="sepal_length", y="sepal_width", data=data)
+
+plt.show()
+
+
+# iv. Scaling Plot
+
+data = sns.load_dataset("iris")
+
+sns.set_context("paper")
+
+sns.lineplot(x="sepal_length", y="sepal_width", data=data)
+
+plt.show()
+
+
+# v. Changing Figure Size
+
+data = sns.load_dataset("iris")
+
+plt.figure(figsize=(4, 3))
+
+sns.lineplot(x="sepal_length", y="sepal_width", data=data)
+
+sns.despine()
+
+plt.show()
+
+
+# vi. Multiple Plot
+
+data = sns.load_dataset("iris")
+
+sns.pairplot(data, hue="species")
+
+plt.show()
+
+
+# vii. Box Plot
+
+data = sns.load_dataset("iris")
+
+sns.boxplot(x='species', y='sepal_width', data=data)
+
+plt.show()
+
+
+# viii. Strip Plot
+
+data = sns.load_dataset("iris")
+
+sns.stripplot(x='species', y='sepal_width', data=data)
+
+plt.show()
+
+
+# ix. Swarm Plot
+
+data = sns.load_dataset('tips')
+
+plt.figure(figsize=(8, 6))
+
+sns.swarmplot(x='day', y='total_bill', data=data)
+
+plt.title('Swarm Plot of Total Bill by Day')
+
+plt.show()
+
+------------------------------------------------------------------------------------------------
+
+
+import numpy as np
+from numpy.random import randn, seed
+from scipy.stats import pearsonr, spearmanr
+import statsmodels.api as sm
+
+# i. Pearson Correlation
+
+seed(1)
+
+data1 = 20 * randn(1000) + 100
+data2 = data1 + (10 * randn(1000) + 50)
+
+corr, _ = pearsonr(data1, data2)
+
+print('Pearsons correlation: %.3f' % corr)
+
+
+# ii. Spearman Correlation
+
+seed(1)
+
+data1 = 20 * randn(1000) + 100
+data2 = data1 + (10 * randn(1000) + 50)
+
+corr, _ = spearmanr(data1, data2)
+
+print('Spearmans correlation: %.3f' % corr)
+
+
+# iii. Correlation Matrix
+
+x = [215, 325, 185, 332, 406, 522, 412,
+     614, 544, 421, 445, 408]
+
+y = [14.2, 16.4, 11.9, 15.2, 18.5, 22.1,
+     19.4, 25.1, 23.4, 18.1, 22.6, 17.2]
+
+matrix = np.corrcoef(x, y)
+
+print(matrix)
+
+
+# iv. Cross Correlation Analysis
+
+# NumPy
+
+t = np.arange(0, 10, 0.1)
+
+np.random.seed(1)
+
+signal1 = (np.sin(2 * np.pi * 2 * t) +
+           0.5 * np.cos(2 * np.pi * 3 * t) +
+           np.random.normal(0, 0.1, len(t)))
+
+signal2 = (np.sin(2 * np.pi * 2 * t) +
+           0.5 * np.cos(2 * np.pi * 3 * t) +
+           np.random.normal(0, 0.1, len(t)))
+
+numpy_correlation = np.corrcoef(signal1, signal2)[0, 1]
+
+print('NumPy Correlation:', numpy_correlation)
+
+
+# SciPy
+
+scipy_correlation, _ = pearsonr(signal1, signal2)
+
+print('SciPy Correlation:', scipy_correlation)
+
+
+# Statsmodels
+
+statsmodels_correlation = sm.OLS(signal1, signal2).fit().rsquared
+
+print('Statsmodels Correlation:', statsmodels_correlation)
+
+------------------------------------------------------------------------------------------------
+
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import roc_curve, auc, precision_recall_curve
+from sklearn import datasets
+
+# i. ROC Curve
+
+cancer = datasets.load_breast_cancer()
+
+X = cancer.data
+y = cancer.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+scaler = StandardScaler()
+
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+model = LogisticRegression(max_iter=1000)
+
+model.fit(X_train_scaled, y_train)
+
+y_pred_proba = model.predict_proba(X_test_scaled)[:, 1]
+
+fpr, tpr, thresholds = roc_curve(y_test, y_pred_proba)
+
+roc_auc = auc(fpr, tpr)
+
+plt.figure()
+
+plt.plot(fpr, tpr, label='ROC curve (area = %0.2f)' % roc_auc)
+plt.plot([0, 1], [0, 1], 'k--', label='No Skill')
+
+plt.xlim([0.0, 1.0])
+plt.ylim([0.0, 1.05])
+
+plt.xlabel('False Positive Rate')
+plt.ylabel('True Positive Rate')
+
+plt.title('ROC Curve for Breast Cancer Classification')
+
+plt.legend()
+plt.show()
+
+print("ROC AUC Score:", roc_auc)
+
+
+# ii. Precision-Recall Curve
+
+X, y = datasets.make_classification(
+    n_samples=1000,
+    n_features=4,
+    n_informative=3,
+    n_redundant=1,
+    random_state=0
+)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=0
+)
+
+classifier = LogisticRegression()
+
+classifier.fit(X_train, y_train)
+
+y_score = classifier.predict_proba(X_test)[:, 1]
+
+precision, recall, thresholds = precision_recall_curve(
+    y_test, y_score
+)
+
+fig, ax = plt.subplots()
+
+ax.plot(recall, precision, color='purple')
+
+ax.set_title('Precision-Recall Curve')
+ax.set_ylabel('Precision')
+ax.set_xlabel('Recall')
+
+plt.show()
+
+------------------------------------------------------------------------------------------------
+
+
+import matplotlib.pyplot as plt
+import numpy as np
+from sklearn import linear_model
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import PolynomialFeatures
+from sklearn.linear_model import LinearRegression
+
+# i. Linear Regression
+
+df = pd.read_csv("Housing.csv")
+
+Y = df['price']
+X = df['lotsize']
+
+X = X.values.reshape(len(X), 1)
+Y = Y.values.reshape(len(Y), 1)
+
+X_train = X[:-250]
+X_test = X[-250:]
+
+Y_train = Y[:-250]
+Y_test = Y[-250:]
+
+plt.scatter(X_test, Y_test, color='black')
+plt.title('Test Data')
+plt.xlabel('Size')
+plt.ylabel('Price')
+
+regr = linear_model.LinearRegression()
+regr.fit(X_train, Y_train)
+
+plt.plot(X_test, regr.predict(X_test), color='red', linewidth=3)
+
+plt.show()
+
+
+# ii. Nonlinear Regression
+
+housing_data = pd.read_csv("Housing.csv")
+
+X = housing_data[['lotsize']]
+Y = housing_data['price']
+
+X_train, X_test, Y_train, Y_test = train_test_split(
+    X, Y, test_size=0.2, random_state=42
+)
+
+poly = PolynomialFeatures(degree=3)
+
+X_poly_train = poly.fit_transform(X_train)
+X_poly_test = poly.transform(X_test)
+
+model = LinearRegression()
+
+model.fit(X_poly_train, Y_train)
+
+Y_pred = model.predict(X_poly_test)
+
+plt.scatter(X_test, Y_test, color='black', label='Actual')
+plt.scatter(X_test, Y_pred, color='red', label='Predicted')
+
+plt.title('Non-linear Regression (Polynomial) - Actual vs Predicted')
+plt.xlabel('Lot Size')
+plt.ylabel('Price')
+
+plt.legend()
+plt.show()
+
+------------------------------------------------------------------------------------------------
+
+import pandas as pd
+from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+from sklearn import datasets, linear_model, metrics
+import mord
+
+# i. Binomial Logistic Regression
+
+x, y = load_breast_cancer(return_X_y=True)
+
+x_train, x_test, y_train, y_test = train_test_split(
+    x, y, test_size=0.20, random_state=23
+)
+
+clf = LogisticRegression(random_state=0, max_iter=5000)
+
+clf.fit(x_train, y_train)
+
+y_pred = clf.predict(x_test)
+
+acc = accuracy_score(y_test, y_pred)
+
+print("Binomial Logistic Regression Accuracy (in %):", acc * 100)
+
+
+# ii. Multinomial Logistic Regression
+
+digits = datasets.load_digits()
+
+X = digits.data
+y = digits.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.4, random_state=1
+)
+
+reg = linear_model.LogisticRegression(max_iter=5000)
+
+reg.fit(X_train, y_train)
+
+y_pred = reg.predict(X_test)
+
+print("Multinomial Logistic Regression Accuracy (in %):",
+      metrics.accuracy_score(y_test, y_pred) * 100)
+
+
+# iii. Ordinal Logistic Regression
+
+digits = datasets.load_digits()
+
+X = digits.data
+y = digits.target
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.4, random_state=1
+)
+
+model = mord.OrdinalRidge(alpha=1.0)
+
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+
+print("Ordinal Regression Accuracy (in %):",
+      metrics.accuracy_score(y_test, y_pred) * 100)
+
+------------------------------------------------------------------------------------------------
+
+
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.linear_model import LinearRegression
+
+df_start = pd.read_csv('startup.csv')
+
+print(df_start.head())
+print(df_start.describe())
+
+sns.displot(df_start['Profit'], kde=True, color='blue')
+plt.title('Profit Distribution Plot')
+plt.show()
+
+plt.scatter(df_start['R&D Spend'], df_start['Profit'], color='lightcoral')
+plt.title('Profit vs R&D Spend')
+plt.xlabel('R&D Spend')
+plt.ylabel('Profit')
+plt.box(False)
+plt.show()
+
+X = df_start.iloc[:, :-1].values
+y = df_start.iloc[:, -1].values
+
+ct = ColumnTransformer(
+    transformers=[
+        ('encoder', OneHotEncoder(), [3])
+    ],
+    remainder='passthrough'
+)
+
+X = np.array(ct.fit_transform(X))
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=0
+)
+
+regressor = LinearRegression()
+
+regressor.fit(X_train, y_train)
+
+y_pred = regressor.predict(X_test)
+
+np.set_printoptions(precision=2)
+
+result = np.concatenate(
+    (y_pred.reshape(len(y_pred), 1),
+     y_test.reshape(len(y_test), 1)),
+    axis=1
+)
+
+print("Predicted vs Actual Results:")
+print(result)
+
+print(f'Coefficients: {regressor.coef_}')
+print(f'Intercept: {regressor.intercept_}')
+
+
+------------------------------------------------------------------------------------------------
+
+
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+import matplotlib.pyplot as plt
+import math
+
+df = pd.read_csv('diabetes.csv')
+
+print(df.head())
+
+def calculate_entropy(data, target_column):
+    total_rows = len(data)
+    target_values = data[target_column].unique()
+    entropy = 0
+
+    for value in target_values:
+        value_count = len(data[data[target_column] == value])
+        proportion = value_count / total_rows
+        entropy -= proportion * math.log2(proportion) if proportion != 0 else 0
+
+    return entropy
+
+
+entropy_outcome = calculate_entropy(df, 'Outcome')
+print(f"Entropy of the dataset: {entropy_outcome}")
+
+
+def calculate_information_gain(data, feature, target_column):
+    unique_values = data[feature].unique()
+    weighted_entropy = 0
+
+    for value in unique_values:
+        subset = data[data[feature] == value]
+        proportion = len(subset) / len(data)
+        weighted_entropy += proportion * calculate_entropy(subset, target_column)
+
+    information_gain = calculate_entropy(data, target_column) - weighted_entropy
+
+    return information_gain
+
+
+for column in df.columns[:-1]:
+    entropy = calculate_entropy(df, column)
+    information_gain = calculate_information_gain(df, column, 'Outcome')
+
+    print(f"{column} - Entropy: {entropy:.3f}, Information Gain: {information_gain:.3f}")
+
+
+selected_feature = 'DiabetesPedigreeFunction'
+
+clf = DecisionTreeClassifier(criterion='entropy', max_depth=1)
+
+X = df[[selected_feature]]
+y = df['Outcome']
+
+clf.fit(X, y)
+
+plt.figure(figsize=(8, 6))
+
+plot_tree(
+    clf,
+    feature_names=[selected_feature],
+    class_names=['0', '1'],
+    filled=True,
+    rounded=True
+)
+
+plt.show()
+
+
+def id3(data, target_column, features):
+    if len(data[target_column].unique()) == 1:
+        return data[target_column].iloc[0]
+
+    if len(features) == 0:
+        return data[target_column].mode().iloc[0]
+
+    best_feature = max(
+        features,
+        key=lambda x: calculate_information_gain(data, x, target_column)
+    )
+
+    tree = {best_feature: {}}
+
+    features = [f for f in features if f != best_feature]
+
+    for value in data[best_feature].unique():
+        subset = data[data[best_feature] == value]
+
+        tree[best_feature][value] = id3(
+            subset,
+            target_column,
+            features
+        )
+
+    return tree
+
+------------------------------------------------------------------------------------------------
+
+
+
+
+
+import numpy as np
+import pandas as pd
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.model_selection import train_test_split
+from sklearn import metrics
+
+names = ['sepal-length', 'sepal-width', 'petal-length', 'petal-width', 'Class']
+
+dataset = pd.read_csv("8-dataset.csv", names=names)
+
+X = dataset.iloc[:, :-1]
+y = dataset.iloc[:, -1]
+
+print(X.head())
+
+Xtrain, Xtest, ytrain, ytest = train_test_split(
+    X, y, test_size=0.10, random_state=42
+)
+
+classifier = KNeighborsClassifier(n_neighbors=5)
+classifier.fit(Xtrain, ytrain)
+
+ypred = classifier.predict(Xtest)
+
+print("\n-------------------------------------------------------------------------")
+print('%-25s %-25s %-25s' % ('Original Label', 'Predicted Label', 'Correct/Wrong'))
+print("-------------------------------------------------------------------------")
+
+for label, prediction in zip(ytest, ypred):
+    print('%-25s %-25s %-25s' % (
+        label,
+        prediction,
+        'Correct' if label == prediction else 'Wrong'
+    ))
+
+print("-------------------------------------------------------------------------")
+
+print("\nConfusion Matrix:\n", metrics.confusion_matrix(ytest, ypred))
+
+print("-------------------------------------------------------------------------")
+
+print("\nClassification Report:\n", metrics.classification_report(ytest, ypred))
+
+print("-------------------------------------------------------------------------")
+
+print('Accuracy of the classifier is %0.2f' % metrics.accuracy_score(ytest, ypred))
+
+print("-------------------------------------------------------------------------")
+
+
+
+
+
+------------------------------------------------------------------------------------------------
+
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from sklearn import datasets
+from sklearn.utils import shuffle
+from sklearn.metrics import confusion_matrix
+
+iris = datasets.load_iris()
+X = iris.data
+y = iris.target
+names = iris.feature_names
+
+X, y = shuffle(X, y, random_state=42)
+
+model = KMeans(n_clusters=3, random_state=42)
+iris_kmeans = model.fit(X)
+
+y = np.choose(y, [1, 2, 0]).astype(int)
+
+conf_matrix = confusion_matrix(y, iris_kmeans.labels_)
+
+fig, ax = plt.subplots(figsize=(4.5, 4.5))
+ax.matshow(conf_matrix, cmap=plt.cm.Blues, alpha=0.3)
+
+for i in range(conf_matrix.shape[0]):
+    for j in range(conf_matrix.shape[1]):
+        ax.text(
+            x=j,
+            y=i,
+            s=conf_matrix[i, j],
+            va='center',
+            ha='center',
+            size='xx-large'
+        )
+plt.xlabel('Predictions', fontsize=18)
+plt.ylabel('Actuals', fontsize=18)
+plt.title('Confusion Matrix', fontsize=18)
+plt.show()
+
+fig = plt.figure(figsize=(15, 10))
+
+ax1 = fig.add_subplot(1, 2, 1, projection='3d')
+
+ax1.scatter(
+    X[:, 3],
+    X[:, 0],
+    X[:, 2],
+    c=iris_kmeans.labels_.astype(float),
+    edgecolor="k",
+    s=150
+)
+
+ax1.view_init(20, -50)
+ax1.set_xlabel(names[3], fontsize=12)
+ax1.set_ylabel(names[0], fontsize=12)
+ax1.set_zlabel(names[2], fontsize=12)
+ax1.set_title("K-Means Clusters for the Iris Dataset", fontsize=12)
+
+ax2 = fig.add_subplot(1, 2, 2, projection='3d')
+
+for label, name in enumerate(['virginica', 'setosa', 'versicolor']):
+    ax2.text3D(
+        X[y == label, 3].mean(),
+        X[y == label, 0].mean(),
+        X[y == label, 2].mean() + 2,
+        name,
+        horizontalalignment="center"
+    )
+
+ax2.scatter(
+    X[:, 3],
+    X[:, 0],
+    X[:, 2],
+    c=y,
+    edgecolor="k",
+    s=150
+)
+ax2.view_init(20, -50)
+ax2.set_xlabel(names[3], fontsize=12)
+ax2.set_ylabel(names[0], fontsize=12)
+ax2.set_zlabel(names[2], fontsize=12)
+ax2.set_title("Actual Labels for the Iris Dataset", fontsize=12)
+
+plt.show()
+
+----------------------------------------------------------------------------------------------
+
+
+import numpy as np
+import matplotlib.pyplot as plt
+import pandas as pd
+dataset = pd.read_csv('Mall_Customers.csv')
+x = dataset.iloc[:, [3, 4]].values
+import scipy.cluster.hierarchy as shc
+dendro = shc.dendrogram(shc.linkage(x, method="ward"))
+plt.title("Dendrogram Plot")
+plt.ylabel("Euclidean Distances")
+plt.xlabel("Customers")
+plt.show()
+from sklearn.cluster import AgglomerativeClustering
+hc = AgglomerativeClustering(n_clusters=5, linkage='ward')
+y_pred = hc.fit_predict(x)
+plt.scatter(x[y_pred == 0, 0], x[y_pred == 0, 1], s=100, c='blue', label='Cluster1')
+plt.scatter(x[y_pred == 1, 0], x[y_pred == 1, 1], s=100, c='green', label='Cluster2')
+plt.scatter(x[y_pred == 2, 0], x[y_pred == 2, 1], s=100, c='red', label='Cluster3')
+plt.scatter(x[y_pred == 3, 0], x[y_pred == 3, 1], s=100, c='cyan', label='Cluster4')
+plt.scatter(x[y_pred == 4, 0], x[y_pred == 4, 1], s=100, c='magenta',label='Cluster 5')
+plt.title('Clusters of Customers')
+plt.xlabel('Annual Income (k$)')
+plt.ylabel('Spending Score (1-100)')
+plt.legend()
+plt.show()
+features = list(df.columns[:-1])
+
+decision_tree = id3(df, 'Outcome', features)
+
+print("\nID3 Decision Tree:")
+print(decision_tree)
+
+
+------------------------------------------------------------------------------------------------
+
+
